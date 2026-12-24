@@ -2,6 +2,8 @@
 
 **Inspect the bundle. Account for the gaps. Keep the agent out of trouble.**
 
+[Open the browser scanner](https://mahdihedhli.github.io/skill-sentry/) · [Validation record](docs/VALIDATION.md) · [Roadmap](docs/ROADMAP.md)
+
 Skill Sentry inventories and scans agent skill bundles, including bundled dependencies, hidden files and nested packages. It gives each result an explicit coverage status and keeps upstream detection engines behind versioned adapters.
 
 This is an initial alpha implementation. Its small native rule set is a transparent baseline, not a complete malware detector or a safety certificate. No live LeaderboardCoup sample has been tested.

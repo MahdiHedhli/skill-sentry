@@ -1,13 +1,13 @@
 # Skill Sentry roadmap
 
 **Working product name:** Skill Sentry
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-23
 
 The first useful result is a reviewable report about a specific bundle and revision. A broad feature list is less valuable than reliable coverage accounting and a scanner that leaves untrusted code inert.
 
 ## M0: initial native baseline
 
-**Status: initial implementation and validation.** The release report must identify what has passed before this milestone is marked delivered.
+**Status: published as an initial alpha on 2026-12-23.** Hosted verification, the real pinned Cisco smoke, the initial upstream check, and Pages deployment passed. A live browser URL scan found the inert marker in a bundled dependency with no coverage gaps. See the [validation record](VALIDATION.md) for the tested revision, evidence and remaining limits.
 
 ### Scope
 
