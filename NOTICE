@@ -1,0 +1,10 @@
+Skill Sentry
+Copyright 2026 Mahdi Hedhli
+
+This project supplies an independent bundle inventory and policy layer.
+Cisco AI Defense Skill Scanner and NVIDIA SkillSpector are separately
+maintained upstream projects. Their names identify optional integrations
+or tracked projects and do not imply affiliation or endorsement.
+
+Upstream engine code is not vendored in this initial project.
+Installed upstream distributions retain their own licenses and notices.

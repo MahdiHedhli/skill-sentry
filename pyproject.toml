@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skill-sentry"
+version = "0.1.0"
+description = "Evidence and coverage for complete agent skill bundles."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{name = "Mahdi Hedhli"}]
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+skill-sentry = "skill_sentry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+skill_sentry = ["data/*.json"]
