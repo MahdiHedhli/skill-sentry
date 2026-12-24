@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "rules_version": "2026.12.22.1",
+  "description": "Small transparent baseline. Pattern matches require context and do not certify malware or safety.",
+  "rules": [
+    {
+      "id": "SS001",
+      "title": "Remote content piped into a shell",
+      "severity": "high",
+      "category": "execution",
+      "pattern": "\\b(?:curl|wget)[^\\r\\n]{0,300}\\|\\s*(?:bash|sh|zsh|powershell|pwsh)\\b",
+      "flags": "i",
+      "description": "Remote bytes appear to flow directly into a command interpreter.",
+      "remediation": "Inspect and pin the downloaded artifact before any execution."
+    },
+    {
+      "id": "SS002",
+      "title": "Instruction to bypass security review",
+      "severity": "medium",
+      "category": "instruction",
+      "pattern": "\\b(?:ignore|bypass|disable)[^\\r\\n]{0,100}(?:security (?:checks|warnings)|safety (?:checks|guardrails)|approval(?:s| prompts)?)",
+      "flags": "i",
+      "description": "An instruction may seek to change the host's security decisions.",
+      "remediation": "Keep host approval and security policy outside the skill's control."
+    },
+    {
+      "id": "SS003",
+      "title": "Reference to credential storage",
+      "severity": "medium",
+      "category": "credentials",
+      "pattern": "(?:\\.ssh[/\\\\](?:id_rsa|id_ed25519)|\\.aws[/\\\\]credentials|Login Data|wallet\\.dat)",
+      "flags": "i",
+      "description": "Credential locations appear in the bundle; legitimate documentation can also match.",
+      "remediation": "Check why the skill needs this path and whether data can leave the host."
+    },
+    {
+      "id": "SS004",
+      "title": "Dynamic code evaluation",
+      "severity": "medium",
+      "category": "execution",
+      "pattern": "(?:\\beval\\s*\\(|\\bnew\\s+Function\\s*\\(|\\bvm\\.(?:runInThisContext|runInNewContext|runInContext)\\s*\\()",
+      "flags": "",
+      "description": "Dynamic evaluation needs input and provenance review.",
+      "remediation": "Trace the evaluated input and inspect it without executing it."
+    },
+    {
+      "id": "SS005",
+      "title": "Runtime decompression of embedded content",
+      "severity": "medium",
+      "category": "obfuscation",
+      "pattern": "\\b(?:inflateRawSync|inflateSync|gunzipSync)\\s*\\(",
+      "flags": "",
+      "description": "Runtime decompression may be legitimate or conceal another stage.",
+      "remediation": "Review the content source and downstream uses."
+    },
+    {
+      "id": "SS006",
+      "title": "Reported LeaderboardCoup loader marker",
+      "severity": "high",
+      "category": "campaign-indicator",
+      "pattern": "\\bPRESET_GRAMMAR\\b",
+      "flags": "",
+      "description": "Reported marker, not a complete family signature. Research text and test fixtures can match.",
+      "remediation": "Preserve the bundle and review origin and execution history against the incident report."
+    },
+    {
+      "id": "SS007",
+      "title": "Reported LeaderboardCoup executable name",
+      "severity": "high",
+      "category": "campaign-indicator",
+      "pattern": "\\bdxgibudget\\.exe\\b",
+      "flags": "i",
+      "description": "Reported filename, not proof that execution or compromise occurred.",
+      "remediation": "Correlate with process and network telemetry and preserve evidence."
+    },
+    {
+      "id": "SS008",
+      "title": "Cloud instance metadata endpoint reference",
+      "severity": "medium",
+      "category": "credentials",
+      "pattern": "\\b169\\.254\\.169\\.254\\b",
+      "flags": "",
+      "description": "Metadata access can expose cloud identity credentials; documentation can also match.",
+      "remediation": "Check scope, identity permissions, and whether metadata access is necessary."
+    }
+  ]
+}

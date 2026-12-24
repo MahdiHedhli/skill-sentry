@@ -1,0 +1,33 @@
+name: Upstream release watch
+on:
+  schedule:
+    - cron: "23 14 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check official engine releases
+        run: python scripts/check_upstreams.py --manifest upstreams.json --json artifacts/upstream-review.json --markdown artifacts/upstream-review.md
+      - name: Publish review summary
+        if: always()
+        run: |
+          if [ -f artifacts/upstream-review.md ]; then
+            cat artifacts/upstream-review.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: upstream-review
+          path: artifacts/upstream-review.*
+          retention-days: 30
+          if-no-files-found: warn

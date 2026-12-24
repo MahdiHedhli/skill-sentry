@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Inspect an agent skill before installation. A transparent browser baseline with a file inventory, evidence, and explicit coverage gaps.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Skill Sentry · Inspect before install</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scanner">Skip to scanner</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Skill Sentry home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M13 15h14v7c0 5-7 8-7 8s-7-3-7-8z"/><path d="m16 21 3 3 6-7"/></svg>
+      <span>Skill<span class="brand-light">Sentry</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#method">How it works</a>
+      <a href="#coverage-notes">Coverage</a>
+      <span class="preview-badge">Browser preview</span>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow"><span class="status-dot"></span> DON’T PANIC / PRE-INSTALL REVIEW</p>
+        <h1 id="hero-title">Check the skill.<br><span>Keep the incident optional.</span></h1>
+        <p class="hero-copy">Helpful instructions can arrive with unhelpful company. Inspect the files, follow the evidence, and see exactly what remains unreviewed.</p>
+      </div>
+      <aside class="hero-note" aria-label="Scanner boundary">
+        <div class="scope-visual" aria-hidden="true">
+          <svg viewBox="0 0 240 130"><circle class="orbit" cx="120" cy="65" r="54"/><circle class="orbit orbit-inner" cx="120" cy="65" r="37"/><path class="scope-line" d="M12 65h64m88 0h64M120 4v23m0 76v23"/><rect class="file-shape" x="102" y="41" width="36" height="48" rx="4"/><path class="file-line" d="M111 54h18m-18 10h18m-18 10h11"/><circle class="scope-point" cx="174" cy="65" r="4"/><circle class="scope-point muted" cx="66" cy="65" r="3"/></svg>
+        </div>
+        <p class="eyebrow">INSPECT, THEN DECIDE</p>
+        <p>Popularity is a number.<br>Coverage needs receipts.</p>
+      </aside>
+    </section>
+
+    <section id="scanner" class="scanner-card" aria-labelledby="scanner-title">
+      <div class="card-heading">
+        <div><p class="eyebrow">01 / SELECT A PAYLOAD</p><h2 id="scanner-title">What are we looking at?</h2></div>
+        <span class="engine-badge"><span class="status-dot"></span> Native baseline</span>
+      </div>
+      <div class="input-tabs" role="tablist" aria-label="Scan source">
+        <button id="tab-github" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-github" data-source="github">Public GitHub URL</button>
+        <button id="tab-local" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-local" tabindex="-1" data-source="local">Local folder or files</button>
+      </div>
+      <form id="scan-form" novalidate>
+        <div id="panel-github" role="tabpanel" aria-labelledby="tab-github">
+          <label for="github-url">Repository, skill folder, or file</label>
+          <div class="url-field"><span aria-hidden="true" class="url-symbol">↗</span><input id="github-url" name="github-url" type="url" inputmode="url" placeholder="https://github.com/owner/repository/tree/main/skills/example" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="github-help input-error"></div>
+          <p id="github-help" class="field-help">Public repositories only. We pin the ref to a commit and include dependency and hidden folders. No sign-in or token required.</p>
+        </div>
+        <div id="panel-local" role="tabpanel" aria-labelledby="tab-local" hidden>
+          <div id="drop-zone" class="drop-zone">
+            <svg viewBox="0 0 24 24" class="upload-icon" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z"/><path d="M12 16V10m-3 3 3-3 3 3"/></svg>
+            <div><strong id="selection-label">Bring the whole skill folder.</strong><p id="selection-detail">Files stay in this browser. Nothing is uploaded to a scanning service.</p></div>
+            <div class="upload-actions"><button id="choose-folder" class="button secondary small" type="button">Choose folder</button><button id="choose-files" class="button ghost small" type="button">Choose files</button></div>
+            <input id="folder-input" type="file" webkitdirectory multiple hidden aria-label="Choose a skill folder">
+            <input id="files-input" type="file" multiple hidden aria-label="Choose payload files">
+          </div>
+          <p class="field-help">Drop individual files here, or use Choose folder for a directory. Browser file selection cannot prove symlink or filesystem completeness, so local previews retain a coverage gap.</p>
+        </div>
+        <p id="input-error" class="input-error" role="alert" hidden></p>
+        <div class="scan-actions">
+          <button id="scan-button" class="button primary" type="submit"><span>Inspect payload</span><span aria-hidden="true">→</span></button>
+          <button id="cancel-button" class="button cancel" type="button" hidden>Cancel scan</button>
+          <button id="demo-button" class="text-button" type="button">Try an inert example <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+      <div class="scanner-footer"><span>500 files</span><span>1 MiB per file</span><span>20 MiB of content</span><span>50 GitHub requests</span></div>
+    </section>
+
+    <section id="progress-panel" class="progress-panel" aria-labelledby="progress-title" hidden>
+      <div class="progress-heading"><div><p class="eyebrow">INSPECTION IN PROGRESS</p><h2 id="progress-title">Reading the fine print.</h2></div><span id="elapsed" class="mono">0s</span></div>
+      <progress id="scan-progress" aria-label="Inventoried files inspected"></progress>
+      <div class="progress-meta"><p id="progress-message" role="status" aria-live="polite">Preparing scan.</p><p id="progress-counts" class="mono"></p></div>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="result-title" hidden>
+      <div id="outcome" class="outcome review">
+        <div class="outcome-main"><span id="verdict-label" class="verdict-label">REVIEW REQUIRED</span><h2 id="result-title" tabindex="-1">The report needs a human.</h2><p id="result-description"></p></div>
+        <div class="report-actions"><button id="export-button" class="button secondary small" type="button">Download JSON <span aria-hidden="true">↓</span></button><button id="copy-button" class="button ghost small" type="button">Copy summary</button><p id="copy-status" class="field-help" role="status"></p></div>
+      </div>
+      <div class="result-metrics">
+        <div><span id="metric-findings" class="metric-value">0</span><span class="metric-label">Baseline findings</span></div>
+        <div><span id="metric-files" class="metric-value">0 / 0</span><span class="metric-label">Files fully inspected</span></div>
+        <div><span id="metric-gaps" class="metric-value">0</span><span class="metric-label">Coverage gaps</span></div>
+        <div><span id="metric-commit" class="metric-value commit-value">Local</span><span id="metric-commit-label" class="metric-label">Pinned commit</span></div>
+      </div>
+      <div class="report-source"><span class="eyebrow">SOURCE</span><span id="source-description"></span><span id="rules-version" class="mono"></span></div>
+      <p id="scope-note" class="scope-note"></p>
+      <div class="result-tabs" role="tablist" aria-label="Report sections">
+        <button class="tab active" id="tab-findings" data-result="findings" type="button" role="tab" aria-selected="true" aria-controls="report-findings">Findings <span id="findings-count" class="tab-count">0</span></button>
+        <button class="tab" id="tab-coverage" data-result="coverage" type="button" role="tab" aria-selected="false" aria-controls="report-coverage" tabindex="-1">Coverage <span id="coverage-count" class="tab-count">0</span></button>
+        <button class="tab" id="tab-inventory" data-result="inventory" type="button" role="tab" aria-selected="false" aria-controls="report-inventory" tabindex="-1">File inventory <span id="inventory-count" class="tab-count">0</span></button>
+      </div>
+      <div id="report-findings" class="report-panel" role="tabpanel" aria-labelledby="tab-findings"><div id="findings-list"></div></div>
+      <div id="report-coverage" class="report-panel" role="tabpanel" aria-labelledby="tab-coverage" hidden><p class="panel-intro">A file that was not inspected stays in the report. Unknown coverage does not become a clean result.</p><div id="gaps-list"></div></div>
+      <div id="report-inventory" class="report-panel" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+        <div class="inventory-controls"><label for="inventory-search" class="sr-only">Filter file paths</label><input id="inventory-search" type="search" placeholder="Filter file paths" autocomplete="off"><label for="inventory-status" class="sr-only">Filter inspection status</label><select id="inventory-status"><option value="all">All inventoried files</option><option value="uninspected">Uninspected only</option><option value="inspected">Inspected only</option></select></div>
+        <p id="inventory-summary" class="field-help"></p>
+        <div class="table-scroll"><table><caption class="sr-only">Payload file inventory and inspection coverage</caption><thead><tr><th scope="col">Path</th><th scope="col">Kind</th><th scope="col">Size</th><th scope="col">Coverage</th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+      </div>
+      <p class="report-footnote">This is the native browser baseline. Cisco Skill Scanner and NVIDIA SkillSpector are not running here. Reports can include source excerpts; review them before sharing.</p>
+    </section>
+
+    <section id="method" class="method" aria-labelledby="method-title">
+      <div class="section-heading"><p class="eyebrow">02 / A VISIBLE CHAIN OF CUSTODY</p><h2 id="method-title">Read. Inventory. Inspect. Explain.</h2><p>Every result comes with evidence and a boundary.</p></div>
+      <div class="method-grid">
+        <article><span class="step-number">01</span><h3>Pin the source</h3><p>A GitHub branch or tag is resolved to an immutable commit. File bytes are checked against their Git object IDs.</p></article>
+        <article><span class="step-number">02</span><h3>Keep the whole picture</h3><p>Hidden, vendor, and <code>node_modules</code> paths stay in scope. A target’s ignore files do not set the scanner’s boundaries.</p></article>
+        <article><span class="step-number">03</span><h3>Show the unfinished work</h3><p>Uninspected files, API limits, and unsupported content become coverage gaps. A quiet scanner is not a character reference.</p></article>
+      </div>
+    </section>
+
+    <section id="coverage-notes" class="coverage-notes" aria-labelledby="coverage-title">
+      <div><p class="eyebrow">THE SMALL PRINT, AT A READABLE SIZE</p><h2 id="coverage-title">A baseline is a starting point.</h2><p>The browser runs deterministic rules on supported text. It does not execute a skill, expand archives, inspect binaries, resolve external dependencies, or provide JavaScript or TypeScript dataflow analysis. Semantic and full-engine review belong in the local workflow.</p></div>
+      <div class="boundary-list"><p><span class="boundary-mark" aria-hidden="true">+</span> Direct GitHub requests, with no credentials</p><p><span class="boundary-mark" aria-hidden="true">+</span> Local file contents stay in your browser</p><p><span class="boundary-mark" aria-hidden="true">+</span> No analytics, CDN scripts, or stored scan history</p><p><span class="boundary-mark" aria-hidden="true">!</span> No “safe to install” badge</p></div>
+      <details><summary>Source handling and limits</summary><div class="details-copy"><p>GitHub scans use the public REST API. Unauthenticated rate limits apply, and this preview stops after 50 requests. Large repositories may need the local scanner. Selecting a skill subtree helps focus the inventory; files elsewhere in the repository remain outside that declared scope.</p><p>Maximums: 500 inventoried files, 1 MiB per file, 20 MiB of content, 40 MiB of API transfer, 8 MiB per API response, 500 findings, 100 findings per file, 12 ambiguous ref candidates, and two minutes per scan. Tree recovery is bounded to 64 directory levels. Resource limits are recorded in the exported report.</p><p>Archives, binaries, unsupported encodings, symlinks, submodules, Git LFS pointers, failed reads, and truncated trees retain explicit gaps. File pickers cannot prove filesystem completeness, so browser uploads retain that limitation. Target Markdown and HTML are shown only as text.</p><p>References: <a href="https://docs.github.com/en/rest/git/trees" target="_blank" rel="noopener noreferrer">GitHub tree API</a>, <a href="https://docs.github.com/en/rest/git/blobs" target="_blank" rel="noopener noreferrer">blob API</a>, and <a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api" target="_blank" rel="noopener noreferrer">rate limits</a>.</p></div></details>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span class="footer-brand">DON’T PANIC <span>/</span> THREAT RESEARCH</span><p>Inspect first. The incident calendar is busy enough.</p><a href="#scanner">Back to scanner ↑</a></footer>
+  <noscript><p class="noscript">This scanner needs JavaScript and Web Workers. No inspection has run. Use the local scanner instead.</p></noscript>
+</body>
+</html>
